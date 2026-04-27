@@ -44,10 +44,19 @@ def analyze_code_with_groq(file_name, content, client, model_choice):
     )
     return completion.choices[0].message.content
 
+
 # 1. Sidebar for API Configuration
 with st.sidebar:
     st.header("Settings")
-    groq_key = st.text_input("Enter Groq API Key", type="password")
+    
+    # Check if key exists in Streamlit Secrets
+    if "GROQ_API_KEY" in st.secrets:
+        groq_key = st.secrets["GROQ_API_KEY"]
+        st.success("API Key loaded from Secrets!")
+    else:
+        # Fallback to manual input if no secret is found
+        groq_key = st.text_input("Enter Groq API Key", type="password")
+    
     model_choice = st.selectbox("Choose Model", ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"])
     
     client = None
